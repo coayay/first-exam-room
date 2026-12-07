@@ -313,6 +313,7 @@ details.say{border-color:#bfe8d3;background:#f2fbf6}
 .flow5{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}.flow5 span{flex:1 1 30%;border:1px solid var(--line);border-radius:10px;padding:6px;text-align:center;font-weight:800;font-size:13px;color:#9aa3b5}.flow5 span.on{background:#e8f0ff;border-color:#2f7cff;color:#1b3f8f}
 .lab-ctrl [data-j]{flex:1}
 .refbox{margin:12px 0;padding:10px 12px;border-radius:12px;background:#f4f5f8;border:1px solid var(--line);color:#5b6478;font-size:14px;line-height:1.55}.refbox b{color:#5b6478}
+.deep{display:inline-block;font-size:12px;font-weight:800;color:#5b4bb7;background:#efeaff;border:1px solid #d6ccff;border-radius:999px;padding:2px 9px;margin-bottom:4px}
 
 </style>
 <style>:root{color-scheme:light}</style>
@@ -786,35 +787,40 @@ ${Q('c5q1', '1칸이 1N인 모눈에 그린 화살표가 3칸이에요. 이 화�
       } },
 
     // 2 줄다리기
-    { id: 'f-net', title: '힘의 평형 · 줄다리기', short: '평형·알짜힘',
+    { id: 'f-net', title: '합력과 힘의 평형 · 줄다리기', short: '합력·평형',
       html: LAB({
         wide: true, steps: ['예측', '힘 정하기', '당기기', '정리'],
         intro: '줄다리기에서 양쪽이 <b>똑같이</b> 당기면 줄은 꼼짝 안 하죠?<br>왼쪽 <b>3N</b>, 오른쪽 <b>5N</b>으로 당기면 줄은?',
         pred: ['왼쪽으로', '그대로', '오른쪽으로'],
-        side: `<table class="tb"><thead><tr><th>왼쪽</th><th>오른쪽</th><th>알짜힘</th><th>결과</th></tr></thead><tbody data-o="tb"><tr class="empty"><td colspan="4">당기기를 누르면 기록돼요</td></tr></tbody></table>`,
-        ctrl: `<div class="row"><span class="lbl">왼쪽</span><button type="button" class="pm" data-s="L-">−</button><b class="big" data-o="L">3</b><button type="button" class="pm" data-s="L+">＋</button></div><div class="row"><span class="lbl">오른쪽</span><button type="button" class="pm" data-s="R-">−</button><b class="big" data-o="R">3</b><button type="button" class="pm" data-s="R+">＋</button></div><button type="button" class="go-btn" data-a="pull">당기기!</button>`,
-        rule: '알짜힘 = 큰 힘 − 작은 힘 (방향은 큰 쪽) · 두 힘이 같으면 <b>알짜힘 0 = 힘의 평형</b> → 움직임이 변하지 않아요'
-      }) + AFTER(`${KEY('알짜힘 · 힘의 평형', '한 물체에 작용하는 힘을 모두 합한 것이 <b>알짜힘</b>. 알짜힘이 <b>0</b>이면 <b>힘의 평형</b>, 운동 상태가 변하지 않아요.')}
+        side: `<table class="tb"><thead><tr><th>왼쪽</th><th>오른쪽</th><th>합력</th><th>결과</th></tr></thead><tbody data-o="tb"><tr class="empty"><td colspan="4">당기기를 누르면 기록돼요</td></tr></tbody></table>`,
+        ctrl: `<div class="row"><span class="lbl">왼쪽</span><button type="button" class="pm" data-s="L-">−</button><b class="big" data-o="L">3</b><button type="button" class="pm" data-s="L+">＋</button></div><div class="row"><span class="lbl">오른쪽</span><button type="button" class="pm" data-s="R-">−</button><b class="big" data-o="R">3</b><button type="button" class="pm" data-s="R+">＋</button></div><button type="button" class="soft-btn" data-a="same">→→ 같은 방향으로 바꾸기</button><button type="button" class="go-btn" data-a="pull">당기기!</button>`,
+        rule: '<b>합력(알짜힘)</b> · 같은 방향 = 두 힘 <b>더하기</b> · 반대 방향 = 큰 힘 − 작은 힘(큰 쪽 방향) · 반대 방향으로 크기가 같으면 <b>합력 0 = 힘의 평형</b> → 운동 상태가 변하지 않아요'
+      }) + AFTER(`${KEY('합력(알짜힘) · 힘의 평형 · 교과서 160~161쪽', '한 물체에 작용하는 여러 힘을 합한 것이 <b>합력</b>(= <b>알짜힘</b>). 두 힘이 <b>같은 방향</b>이면 <b>더하고</b>, <b>반대 방향</b>이면 큰 힘에서 작은 힘을 <b>빼요</b>(방향은 큰 힘 쪽). 합력이 <b>0</b>이면 <b>힘의 평형</b>, 운동 상태가 변하지 않아요.')}
 ${TRAP('물체가 <b>멈춰 있어도</b> 힘이 없는 게 아니에요. 같은 크기·반대 방향 힘이 평형을 이룬 거예요. 당겨도 안 움직인 나무 도막은 <b>당긴 힘 = 마찰력</b>.')}
 ${Q('c5q2', '무게 50N인 나무 도막을 오른쪽으로 20N의 힘으로 당겼는데 움직이지 않았어요. 바닥과의 마찰력은?', 2, [
   ['50N, 오른쪽', '50N은 무게(중력)예요. 마찰력은 당긴 힘과 평형을 이뤄요.'], ['20N, 왼쪽', '맞아요. 움직이지 않으니 알짜힘 0, 마찰력은 당긴 힘과 크기가 같고 방향이 반대예요.'],
-  ['20N, 오른쪽', '마찰력은 당기는 방향과 반대로 작용해요.'], ['0N', '마찰력이 0이면 20N 때문에 움직였을 거예요.'], ['30N, 왼쪽', '당긴 힘과 같은 크기예요.']])}`),
+  ['20N, 오른쪽', '마찰력은 당기는 방향과 반대로 작용해요.'], ['0N', '마찰력이 0이면 20N 때문에 움직였을 거예요.'], ['30N, 왼쪽', '당긴 힘과 같은 크기예요.']])}
+${Q('c5q9', '한 물체를 두 사람이 모두 <b>오른쪽</b>으로 3N, 5N의 힘으로 밀어요. 합력은?', 2, [
+  ['2N, 오른쪽', '빼는 건 두 힘이 반대 방향일 때예요.'], ['8N, 오른쪽', '맞아요. 같은 방향이면 더해요: 3 + 5 = 8N, 방향은 그대로 오른쪽.'],
+  ['8N, 왼쪽', '두 힘이 모두 오른쪽이니 합력도 오른쪽이에요.'], ['0N', '0N은 크기가 같은 두 힘이 반대 방향일 때예요.']])}`),
       init(root) {
-        let L = 3, R = 3, pos = 0, vel = 0, pulling = 0, t = 0, rows = [], sawEq = false, saw35 = false;
+        let L = 3, R = 3, pos = 0, vel = 0, pulling = 0, t = 0, rows = [], sawEq = false, saw35 = false, same = false, sawSame = false; const netOf = () => same ? L + R : R - L;
         const A = lab(root, { onPred: () => A.say('오른쪽 <b>＋</b>를 눌러 <b>5</b>로 만들고 <b>당기기!</b>를 눌러요.') });
         const upd = () => { A.$('[data-o="L"]').textContent = L; A.$('[data-o="R"]').textContent = R; };
         A.$$('[data-s]').forEach(b => b.addEventListener('click', () => { const s = b.dataset.s; if (s[0] === 'L') L = Math.max(0, Math.min(6, L + (s[1] === '+' ? 1 : -1))); else R = Math.max(0, Math.min(6, R + (s[1] === '+' ? 1 : -1))); upd(); pos = 0; vel = 0; pulling = 0; }));
+        A.$('[data-a="same"]').addEventListener('click', e => { same = !same; e.currentTarget.textContent = same ? '←→ 반대 방향으로 바꾸기' : '→→ 같은 방향으로 바꾸기'; A.$$('.lbl')[0].textContent = same ? '파랑 →' : '왼쪽'; A.$$('.lbl')[1].textContent = same ? '주황 →' : '오른쪽'; pos = 0; vel = 0; pulling = 0; A.say(same ? '이번엔 두 팀이 <b>모두 오른쪽</b>으로 당겨요. <b>당기기!</b>를 눌러 합력을 봐요.' : '다시 양쪽에서 <b>반대 방향</b>으로 당겨요.'); });
         A.$('[data-a="pull"]').addEventListener('click', () => {
-          pos = 0; vel = 0; pulling = 1.8; const net = R - L;
-          rows.unshift(`<tr class="new"><td>${L}N</td><td>${R}N</td><td class="x">${Math.abs(net)}N</td><td>${net > 0 ? '→ 오른쪽' : net < 0 ? '← 왼쪽' : '그대로'}</td></tr>`); rows = rows.slice(0, 5); A.$('[data-o="tb"]').innerHTML = rows.join('');
+          pos = 0; vel = 0; pulling = 1.8; const net = netOf();
+          rows.unshift(`<tr class="new"><td>${L}N${same ? ' →' : ''}</td><td>${R}N</td><td class="x">${Math.abs(net)}N</td><td>${net > 0 ? '→ 오른쪽' : net < 0 ? '← 왼쪽' : '그대로'}</td></tr>`); rows = rows.slice(0, 5); A.$('[data-o="tb"]').innerHTML = rows.join('');
           A.at(2);
-          if (L === 3 && R === 5 && !saw35) { saw35 = true; A.say(`5 − 3 = <b>2N</b>만큼 오른쪽이 이겨요. ${A.verdict(A.pred === 2, '오른쪽으로')}<br>이번엔 두 쪽을 <b>똑같이</b> 맞추고 당겨 봐요.`); }
-          else if (!net && !sawEq) { sawEq = true; A.at(3); A.rule(); A.say(`양쪽 ${L}N = ${R}N → 알짜힘 <b>0</b>. 줄이 꼼짝 안 해요. 이게 <b>힘의 평형</b>!`); }
-          else A.say(net ? `알짜힘 <b>${Math.abs(net)}N</b>, ${net > 0 ? '오른쪽' : '왼쪽'}으로 움직여요.` : '알짜힘 0, 평형이에요.');
+          if (same) { if (!sawSame) { sawSame = true; } A.say(`같은 방향이면 <b>더해요</b>: ${L} + ${R} = <b>${L + R}N</b>, 오른쪽으로 움직여요. 반대 방향이었다면 ${Math.abs(R - L)}N이었겠죠?`); }
+          else if (L === 3 && R === 5 && !saw35) { saw35 = true; A.say(`반대 방향이면 빼요: 5 − 3 = 합력 <b>2N</b>, 오른쪽. ${A.verdict(A.pred === 2, '오른쪽으로')}<br>이번엔 두 쪽을 <b>똑같이</b> 맞추고 당겨 봐요.`); }
+          else if (!net && !sawEq) { sawEq = true; A.at(3); A.rule(); A.say(`양쪽 ${L}N = ${R}N → 합력 <b>0</b>. 줄이 꼼짝 안 해요. 이게 <b>힘의 평형</b>!<br>마지막으로 <b>→→ 같은 방향</b>도 눌러 봐요.`); }
+          else A.say(net ? `합력 <b>${Math.abs(net)}N</b>, ${net > 0 ? '오른쪽' : '왼쪽'}으로 움직여요.` : '합력 0, 평형이에요.');
         });
         upd();
         A.loop(dt => {
-          const [g, Wd, H] = A.cv('vis'); t += dt; const net = R - L;
+          const [g, Wd, H] = A.cv('vis'); t += dt; const net = netOf();
           if (pulling > 0) { pulling -= dt; vel += net * 60 * dt; vel *= .96; pos += vel * dt; pos = Math.max(-Wd * .14, Math.min(Wd * .14, pos)); }
           const cy = H * .58, cx = Wd / 2 + pos + (pulling > 0 && !net ? Math.sin(t * 40) * 1.5 : 0);
           g.fillStyle = '#e8f6ee'; g.fillRect(0, cy + 34, Wd, H); g.strokeStyle = '#c9d1e3'; g.lineWidth = 1; g.setLineDash([6, 6]); g.beginPath(); g.moveTo(Wd / 2, 40); g.lineTo(Wd / 2, H - 10); g.stroke(); g.setLineDash([]);
@@ -822,13 +828,14 @@ ${Q('c5q2', '무게 50N인 나무 도막을 오른쪽으로 20N의 힘으로 당
           g.fillStyle = C.red; g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx - 9, cy + 26); g.lineTo(cx + 9, cy + 26); g.closePath(); g.fill();
           const man = (x, col, lean) => { g.fillStyle = col; g.beginPath(); g.arc(x + lean, cy - 26, 8, 0, 7); g.fill(); g.strokeStyle = col; g.lineWidth = 5; g.beginPath(); g.moveTo(x + lean, cy - 18); g.lineTo(x, cy + 6); g.lineTo(x - lean * .6, cy + 30); g.stroke(); };
           const gap = Math.min(22, Wd * .05);
-          for (let i = 0; i < L; i++) man(cx - Wd * .12 - i * gap, C.blue, -6);
-          for (let i = 0; i < R; i++) man(cx + Wd * .12 + i * gap, C.org, 6);
-          const s = Math.min(24, Wd * .045);
-          arrow(g, cx - 10, cy - 54, cx - 10 - L * s, cy - 54, C.blue, 6); if (L) txt(g, L + 'N', cx - 10 - L * s / 2, cy - 64, C.blue, 15, 900, 'center');
+          const gp = same ? Math.min(gap, Wd * .24 / Math.max(1, L + R)) : gap;
+          for (let i = 0; i < L; i++) same ? man(cx + Wd * .06 + (R + i) * gp, C.blue, 6) : man(cx - Wd * .12 - i * gap, C.blue, -6);
+          for (let i = 0; i < R; i++) man(cx + (same ? Wd * .06 : Wd * .12) + i * gp, C.org, 6);
+          const s = same ? Math.min(24, Wd * .045, Wd * .32 / Math.max(1, L + R)) : Math.min(24, Wd * .045);
+          if (same) { const bx = cx + 10 + R * s; if (L) { arrow(g, bx, cy - 54, bx + L * s, cy - 54, C.blue, 6); txt(g, L + 'N', bx + L * s / 2, cy - 64, C.blue, 15, 900, 'center'); } } else { arrow(g, cx - 10, cy - 54, cx - 10 - L * s, cy - 54, C.blue, 6); if (L) txt(g, L + 'N', cx - 10 - L * s / 2, cy - 64, C.blue, 15, 900, 'center'); }
           arrow(g, cx + 10, cy - 54, cx + 10 + R * s, cy - 54, C.org, 6); if (R) txt(g, R + 'N', cx + 10 + R * s / 2, cy - 64, '#a3510f', 15, 900, 'center');
-          if (net) { arrow(g, Wd / 2, 32, Wd / 2 + net * s, 32, C.red, 7); txt(g, '알짜힘 ' + Math.abs(net) + 'N', Wd / 2 + net * s / 2, 22, C.red, 14, 900, 'center'); }
-          else txt(g, '팽팽! 알짜힘 0', Wd / 2, 28, C.green, 15, 900, 'center');
+          if (net) { const s2 = Math.min(s, (Wd / 2 - 16) / Math.abs(net)); arrow(g, Wd / 2, 32, Wd / 2 + net * s2, 32, C.red, 7); txt(g, '합력 ' + Math.abs(net) + 'N', Wd / 2 + net * s2 / 2, 22, C.red, 14, 900, 'center'); }
+          else txt(g, '팽팽! 합력 0', Wd / 2, 28, C.green, 15, 900, 'center');
         });
       } },
 
@@ -1043,7 +1050,7 @@ ${Q('c5q6', '공기 중에서 8N인 물체를 물에 완전히 넣었더니 용�
         ctrl: `<div class="seg big-seg" data-g="k"><button type="button" data-v="0" aria-pressed="true">힘 없음</button><button type="button" data-v="1">같은 쪽 →</button><button type="button" data-v="2">반대쪽 ←</button><button type="button" data-v="3">수직 ⟂</button><button type="button" data-v="4">비스듬히 ↘</button></div>`,
         rule: '같은 쪽 = <b>속력 증가</b> · 반대쪽 = <b>속력 감소</b> · 수직 = <b>방향만</b> 변함 · 비스듬히 = <b>둘 다</b> 변함 · 힘 없음(알짜힘 0) = 그대로'
       }) + AFTER(`<div class="match"><div><b class="term">같은 방향</b><span>속력만 증가 · 예: 자유 낙하</span></div><div><b class="term">반대 방향</b><span>속력만 감소 · 예: 위로 던진 공이 올라갈 때</span></div><div><b class="term">수직 방향</b><span>방향만 변함 · 예: 등속 원운동(인공위성)</span></div><div><b class="term">비스듬히</b><span>속력·방향 모두 · 예: 진자, 비스듬히 던진 공</span></div></div>
-${TRAP('같은 시간 간격 그림(다중 섬광)에서 <b>점 사이 간격</b>이 넓어지면 속력 증가, 좁아지면 감소, 같으면 일정이에요.')}
+${TRAP('<span class="deep">📘 문제집 심화 · 교과서 본문엔 없음</span><br>같은 시간 간격 그림(다중 섬광)에서 <b>점 사이 간격</b>이 넓어지면 속력 증가, 좁아지면 감소, 같으면 일정이에요.')}
 ${Q('c5q7', '진자 운동은 어떤 운동일까요?', 3, [
   ['속력만 변하는 운동', '진자는 휘어진 길을 따라 움직여 방향도 바뀌어요.'], ['방향만 변하는 운동', '진자는 가운데에서 가장 빠르고 양 끝에서 느려져요.'],
   ['속력과 방향이 모두 변하는 운동', '맞아요. 힘이 운동 방향과 비스듬하게 작용해요.'], ['운동 상태가 변하지 않는 운동', '알짜힘이 0이 아니라서 운동 상태가 계속 변해요.']])}`),
@@ -1080,10 +1087,10 @@ ${Q('c5q7', '진자 운동은 어떤 운동일까요?', 3, [
       } },
 
     // 8 그래프 읽기
-    { id: 'f-graph', title: '속력-시간 그래프 · 자동차와 함께 읽어요', short: '그래프 읽기',
+    { id: 'f-graph', title: '속력-시간 그래프 · 문제집 심화', short: '그래프(심화)',
       html: LAB({
         wide: true, steps: ['예측', '재생', '구간 누르기', '정리'],
-        intro: '자동차가 출발 → 달리고 → 더 빨라지고 → 멈춰요. 그래프로 따라가 볼까요?<br>그래프가 <b>평평한</b> 구간에서 자동차는?',
+        intro: '<span class="deep">📘 문제집 심화 · 교과서 본문엔 없음</span><br>자동차가 출발 → 달리고 → 더 빨라지고 → 멈춰요. 그래프로 따라가 볼까요?<br>그래프가 <b>평평한</b> 구간에서 자동차는?',
         pred: ['멈춰 있어요', '같은 빠르기로 달려요', '빨라져요'],
         side: `<table class="tb"><thead><tr><th>구간</th><th>그래프</th><th>힘</th></tr></thead><tbody data-o="tb"></tbody></table>`,
         ctrl: `<button type="button" class="go-btn wide" data-a="play">▶ 재생</button><span class="hint">그래프 선을 눌러도 돼요</span>`,
@@ -1427,7 +1434,7 @@ ${W(OD, 6, 20, '생활 속 현상을 보일 법칙과 샤를 법칙으로 나누
 <script>
 // 과학 VII-1 태양계의 구성 (7-2 제외) + 과학 전 범위 복습 · 실험실 틀 (2026-12-06)
 // 근거: [꼭 나오는 문제] 2025 7-1.태양계의 구성 문항·해설(PDF 1~7쪽), [최다오답 공략] 7.태양계(01) 1~10번·해설(PDF 1~2·6~7쪽).
-// 행성 크기·궤도 간격은 그림용 모형(실제 비율 아님). 위성 수 '가장 많은 행성'은 교과서마다 달라(해설 주의 표시) 쓰지 않음.
+// 행성 크기·궤도 간격은 그림용 모형(실제 비율 아님). 위성 수는 비상 과학1(임태훈) 교과서 230쪽 표 기준(2026-12-07 확인).
 (function () {
   const { Q, W, KEY, TRAP, LAB, AFTER, C, F, rr, arrow, txt, ease, lab, seg } = window.SCI;
   const OD = '최다오답 공략 7.태양계(01)';
@@ -1471,7 +1478,8 @@ ${W(OD, 6, 20, '생활 속 현상을 보일 법칙과 샤를 법칙으로 나누
         rule: '태양에서 가까운 순서 <b>수 금 지 화 목 토 천 해</b> · 화성과 목성 사이에 <b>소행성대</b> · 수금지화 = 지구형, 목토천해 = 목성형',
         note: '행성 크기와 궤도 간격은 보기 좋게 줄인 그림이에요(실제 비율 아님).'
       }) + AFTER(`${TRAP('<b>대적점</b>은 목성, <b>대흑점</b>은 해왕성. 고리는 토성만이 아니라 <b>목성형 행성 모두</b>에 있어요(토성 것이 가장 뚜렷).')}
-${TRAP('위성을 가장 많이 가진 행성은 교과서마다 설명이 달라요. 문제집 해설도 "시험 전 교과서 확인"이라고 적었어요. 수업 시간 필기를 따라요.')}
+${KEY('위성 수 · 교과서 230쪽 표', '<b>목성 92개</b>로 가장 많고 토성 83개, 천왕성 27개, 해왕성 14개. 수성·금성 0개, 지구 1개, 화성 2개(미국항공우주국, 2023).')}
+${TRAP('새 위성이 계속 발견돼서 다른 책·문제집은 숫자가 다를 수 있어요. 우리 시험은 <b>교과서 230쪽 표</b> 기준이에요.')}
 ${Q('c7q1', '표면이 붉게 보이고, 과거에 물이 흐른 흔적과 극관이 있는 행성은?', 2, [
   ['금성', '금성은 두꺼운 이산화 탄소 대기가 특징이에요.'], ['화성', '맞아요. 산화 철 토양 때문에 붉어요.'], ['목성', '목성은 가로 줄무늬와 대적점이 특징이에요.'], ['해왕성', '해왕성은 파랗고 대흑점이 있어요.']])}
 ${Q('c7q2', '자전축이 공전 궤도면과 거의 나란하여 누워서 자전하는 것처럼 보이는 행성은?', 3, [
@@ -1511,13 +1519,13 @@ ${Q('c7q2', '자전축이 공전 궤도면과 거의 나란하여 누워서 자�
         pred: ['단단한 암석', '기체라 단단한 표면이 없다', '얼음 바다'],
         side: `<table class="tb"><thead><tr><th>특징</th><th>지구형</th><th>목성형</th></tr></thead><tbody data-o="tb"></tbody></table>`,
         ctrl: `<button type="button" class="go-btn" data-a="t" style="flex:1;background:#c81e1e;border-color:#c81e1e">🪨 지구형</button><button type="button" class="go-btn" data-a="j" style="flex:1;background:#2f7cff;border-color:#2f7cff">🌀 목성형</button>`,
-        rule: '지구형(수·금·지·화) = 질량·반지름 <b>작고</b> 암석 표면, 밀도 <b>크고</b>, 고리 없음, 위성 없거나 적음 · 목성형(목·토·천·해) = 반대'
-      }) + AFTER(`${TRAP('그래프에서 축이 <b>질량·반지름</b>이면 목성형이 오른쪽 위, <b>평균 밀도</b>면 지구형이 더 커요. 축 이름부터 읽어요.')}
+        rule: '교과서 230쪽: 지구형(수·금·지·화) = 질량·반지름 <b>작고</b> 암석 표면 단단, 고리 없음, 위성 없거나 적음 · 목성형(목·토·천·해) = 반대 · (평균 밀도는 문제집 심화)'
+      }) + AFTER(`${TRAP('<span class="deep">📘 문제집 심화 · 교과서 본문엔 없음</span><br>그래프에서 축이 <b>질량·반지름</b>이면 목성형이 오른쪽 위, <b>평균 밀도</b>면 지구형이 더 커요. 축 이름부터 읽어요.')}
 ${Q('c7q3', '목성형 행성의 특징으로 옳은 것은?', 1, [
   ['고리가 있다.', '맞아요. 목성·토성·천왕성·해왕성 모두 고리가 있어요.'], ['표면이 단단한 암석이다.', '목성형은 주로 기체(수소·헬륨)라 단단한 표면이 없어요.'],
   ['평균 밀도가 크다.', '평균 밀도가 큰 쪽은 지구형이에요.'], ['질량과 반지름이 작다.', '질량·반지름이 작은 쪽은 지구형이에요.']])}`),
       init(root) {
-        const ORD = [3, 4, 1, 5, 0, 6, 2, 7], ROW = [['질량·반지름', '작다', '크다'], ['표면', '단단한 암석', '기체(단단한 표면 없음)'], ['평균 밀도', '크다', '작다'], ['고리', '없다', '있다'], ['위성', '없거나 적다', '많다']];
+        const ORD = [3, 4, 1, 5, 0, 6, 2, 7], ROW = [['질량·반지름', '작다', '크다'], ['표면', '단단한 암석', '기체(단단한 표면 없음)'], ['평균 밀도(심화)', '크다', '작다'], ['고리', '없다', '있다'], ['위성', '없거나 적다', '많다']];
         const POS = { 0: [.1, .1], 1: [.22, .2], 2: [.25, .22], 3: [.15, .14], 4: [.9, .92], 5: [.78, .7], 6: [.5, .42], 7: [.48, .45] }; // 그림용 상대 위치(실제 값 아님)
         let k = 0, placed = [], shake = 0, done = false, ok = 0;
         const A = lab(root, { onPred: p => { A.say(`정답: <b>기체라 단단한 표면이 없다</b>. ${A.verdict(p === 1, '기체라 단단한 표면이 없다')}<br>이제 행성 카드를 보고 버튼으로 나눠요. 첫 번째는 <b>${PL[ORD[0]].n}</b>!`); A.at(1); } });
@@ -1551,15 +1559,17 @@ ${Q('c7q3', '목성형 행성의 특징으로 옳은 것은?', 1, [
         pred: ['주위보다 온도가 낮아서', '구멍이 뚫려서', '주위보다 온도가 높아서'],
         side: `<table class="tb"><thead><tr><th>이름</th><th>특징</th></tr></thead><tbody data-o="tb"></tbody></table>`,
         ctrl: `<div class="seg big-seg" data-g="m"><button type="button" data-v="0" aria-pressed="true">광구</button><button type="button" data-v="1">개기 일식 때</button><button type="button" data-v="2">흑점 이동</button><button type="button" data-v="3">활동 활발</button></div><button type="button" class="soft-btn" data-a="day" hidden>4일 후 ▶</button>`,
-        rule: '흑점 수 ↑ = 태양 활동 <b>활발</b>(약 11년 주기) → 코로나 커짐 · 홍염·플레어 잦음 · 태양풍 강함 → 지구: 자기 폭풍, 델린저 현상, 오로라, 인공위성·송전 시설 고장',
+        rule: '흑점 수 ↑ = 태양 활동 <b>활발</b>(약 11년 주기) → 코로나 커짐 · 홍염·플레어 잦음 · 태양풍 강함 → 지구(교과서 234~235쪽): 인공위성 고장, 전력 시스템 오류, 무선 전파 통신 장애, 위성 위치 확인 시스템(GPS) 오류, 오로라 더 자주·넓게',
         note: '온도는 문제집 해설 값: 광구 약 6000℃, 흑점 약 4000℃.'
       }) + AFTER(`${KEY('태양의 대기', '<b>채층</b>: 광구 바로 위 얇은 붉은 대기층 · <b>코로나</b>: 가장 바깥 진주색 대기 · 둘 다 평소엔 광구가 밝아 안 보이고 <b>개기 일식</b> 때 관찰.')}
+${KEY('태양 활동이 활발할 때 지구 · 교과서 234~235쪽', '🛰 <b>인공위성</b> 고장 · ⚡ <b>전력 시스템</b> 오류(정전·화재) · 📡 <b>무선 전파 통신</b> 장애 · 📍 <b>GPS</b> 위치 오류 · 🌌 <b>오로라</b>가 더 자주, 더 넓게')}
+<div class="refbox"><span class="deep">📘 문제집 심화 · 교과서 본문엔 없음</span> 문제집에는 <b>자기 폭풍</b>(지구 자기장이 크게 흔들림), <b>델린저 현상</b>(무선 통신이 끊김)이라는 이름도 나와요.</div>
 ${TRAP('태양 활동은 <b>지진·화산 폭발과 관계없어요</b>(지구 내부 에너지 때문). 흑점은 태양이 <b>자전</b>해서 동→서로 이동해요.')}
 ${Q('c7q4', '흑점에 대한 설명으로 옳은 것은?', 1, [
   ['주위보다 온도가 낮아 어둡게 보인다.', '맞아요. 흑점은 약 4000℃, 광구는 약 6000℃예요.'], ['개수가 항상 일정하다.', '흑점 수는 약 11년 주기로 늘었다 줄었다 해요.'],
   ['주위보다 온도가 높아 검게 보인다.', '반대예요. 낮아서 어둡게 보여요.'], ['태양의 대기에 있어 일식 때만 보인다.', '흑점은 광구(표면)에 있어 평소에도 관측해요.']])}
 ${Q('c7q5', '태양 활동이 활발할 때 지구에서 나타나는 현상이 <u>아닌</u> 것은?', 4, [
-  ['자기 폭풍이 일어난다.', '태양풍이 강해져 일어나는 현상이에요.'], ['무선 통신이 끊기는 델린저 현상', '태양 활동이 활발할 때 일어나요.'],
+  ['인공위성이 고장 날 수 있다.', '태양 활동이 활발할 때 일어나요(교과서 234쪽).'], ['위성 위치 확인 시스템(GPS)에 오류가 생긴다.', '태양 활동이 활발할 때 일어나요(교과서 235쪽).'],
   ['오로라가 더 넓은 지역에서 보인다.', '태양 활동이 활발할 때 일어나요.'], ['지진과 화산 폭발이 자주 일어난다.', '맞아요. 지진·화산은 지구 내부 에너지 때문이라 관계없어요.']])}`),
       init(root) {
         let m = 0, t = 0, day = 0, dayT = 0, seenM = new Set([0]), told = false;
@@ -1597,7 +1607,8 @@ ${Q('c7q5', '태양 활동이 활발할 때 지구에서 나타나는 현상이 
             for (let i = 0; i < 6; i++) { const yy = cy - R * .6 + i * R * .24, xx = cx + R + ((t * 60 + i * 30) % (Wd - cx - R - 40)); arrow(g, xx, yy, xx + 18, yy, 'rgba(255,210,120,.8)', 2); }
             const ex = Wd - 34, ey = cy; g.fillStyle = C.blue; g.beginPath(); g.arc(ex, ey, 14, 0, 7); g.fill(); g.strokeStyle = '#7dffb0'; g.lineWidth = 3; g.globalAlpha = .5 + .5 * Math.sin(t * 4); g.beginPath(); g.arc(ex, ey - 12, 9, Math.PI * 1.1, Math.PI * 1.9); g.stroke(); g.globalAlpha = 1;
             txt(g, '지구', ex, ey + 30, '#fff', 12, 900, 'center'); txt(g, '태양풍 →', cx + R + 8, cy - R * .7, '#ffd28a', 12, 900);
-            ['📡 델린저 현상', '🛰 인공위성 고장', '⚡ 송전 시설 고장', '🌌 오로라 자주'].forEach((s, i) => txt(g, s, Wd - 8, 20 + i * 18, '#fff', 12, 800, 'right'));
+            g.fillStyle = 'rgba(10,20,50,.78)'; rr(g, Wd - 150, 6, 144, 96, 8); g.fill();
+            ['🛰 인공위성 고장', '⚡ 전력 시스템 오류', '📡 무선 통신 장애', '📍 GPS 오류', '🌌 오로라 자주'].forEach((s, i) => txt(g, s, Wd - 8, 20 + i * 18, '#fff', 12, 800, 'right'));
             txt(g, '흑점 많음 = 활동 활발', 10, H - 12, '#ffd28a', 13, 900); }
         });
       } },
