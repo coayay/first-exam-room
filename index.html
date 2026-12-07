@@ -330,6 +330,7 @@ details.say{border-color:#bfe8d3;background:#f2fbf6}
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
+window.LOG_URL = window.LOG_URL || ""; // 학습 기록 자동 전송 주소(구글 Apps Script 웹 앱 /exec). 비어 있으면 기기에만 저장
 window.SUBJECTS = {
   social: { name: '사회', color: 'var(--soc)', icon: '🌏', exam: '2026-12-14',
     scope: 'VII~XI단원 · 교과서 132~218쪽' },
@@ -2742,6 +2743,32 @@ try { P = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { P = {}; }
 for (const k of ['scenes', 'wb', 'quiz', 'recall', 'boxDone', 'self']) P[k] = P[k] || {};
 P.box = P.box || [];
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} };
+// ---------- 학습 기록 (보호자 분석용) ----------
+// 이름 등 개인정보 없음. dev = 이 기기 무작위 번호. LOG_URL(구글 시트 Apps Script 웹 앱 주소)이 있으면 자동 전송
+const LOG_URL = window.LOG_URL || '';
+P.log = P.log || []; P.qtry = P.qtry || {}; P.sent = P.sent || 0;
+P.dev = P.dev || ('d' + Math.random().toString(36).slice(2, 8));
+const logEv = (e, o) => { P.log.push(Object.assign({ t: Date.now(), e }, o)); if (P.log.length > 4000) { const cut = P.log.length - 4000; P.log.splice(0, cut); P.sent = Math.max(0, P.sent - cut); } save(); };
+let viewR = null, viewAct = 0, lastIn = Date.now();
+['click', 'keydown', 'scroll', 'touchstart', 'pointermove'].forEach(ev => addEventListener(ev, () => { lastIn = Date.now(); }, { passive: true }));
+setInterval(() => { const n = Date.now(); if (viewR && document.visibilityState === 'visible' && n - lastIn < 120000) viewAct += 5000; }, 5000);
+const flushView = () => { if (viewR && viewAct >= 10000) logEv('view', { r: viewR, sec: Math.round(viewAct / 1000) }); viewR = null; viewAct = 0; };
+const startView = r => { flushView(); viewR = r; viewAct = 0; };
+function syncLog(beacon) {
+  if (!LOG_URL) return;
+  const ev = P.log.slice(P.sent);
+  const body = { dev: P.dev, v: 1, ev };
+  if (!P.snapSent) body.snap = { scenes: P.scenes, quiz: P.quiz, qtry: P.qtry, wb: P.wb, self: P.self, recall: P.recall, box: P.box };
+  if (!ev.length && !body.snap) return;
+  const n = P.log.length, data = JSON.stringify(body);
+  const ok = () => { P.sent = Math.max(P.sent, n); if (body.snap) P.snapSent = 1; save(); };
+  if (beacon && navigator.sendBeacon) { if (navigator.sendBeacon(LOG_URL, new Blob([data], { type: 'text/plain' }))) ok(); return; }
+  fetch(LOG_URL, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: data }).then(ok, () => {});
+}
+setInterval(() => syncLog(false), 60000);
+addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { flushView(); syncLog(true); } });
+addEventListener('pagehide', () => { flushView(); syncLog(true); });
+setTimeout(() => syncLog(false), 3000);
 
 const SUB = window.SUBJECTS, UNITS = window.UNITS, DAYS = window.DAYS;
 const PORT = window.PORTED || {}, NEW = window.SCENES || {};
@@ -2850,7 +2877,7 @@ function viewToday() {
    <div><section class="card"><h2 style="font-size:19px">시험 준비도</h2>${prepCard()}</section>
     <section class="card"><h2 style="font-size:19px">⭐ 헷갈림 보관함 <small class="muted" style="font-size:14px">13일에 다시 봐요</small></h2>
      ${box.length ? `<ul class="boxlist">${box.map(b => `<li${b.star ? ' class="star"' : ''}><span>${esc(b.text)}</span></li>`).join('')}</ul><a class="btn soft" href="#box">전체 ${P.box.length}개 보기</a>` : '<p class="muted">틀린 연습문제와 ‘헷갈려요’를 누른 문제집 문항이 여기 모여요.</p>'}</section></div></div>
-  <section class="card share"><p style="margin:0 0 4px;color:#aab4e6;font-size:14px">오늘 끝나면 보호자에게 보내기</p><p id="sum">${esc(summary)}</p><button class="btn" data-copy>문장 복사하기</button> <span class="muted" style="color:#aab4e6;font-size:14px">복사한 뒤 카톡에 붙여 넣어요</span></section>`;
+  <section class="card share"><p style="margin:0 0 4px;color:#aab4e6;font-size:14px">오늘 끝나면 보호자에게 보내기</p><p id="sum">${esc(summary)}</p><button class="btn" data-copy>문장 복사하기</button> <button class="btn soft" data-report>📋 전체 기록 복사</button> <span class="muted" style="color:#aab4e6;font-size:14px">복사한 뒤 카톡에 붙여 넣어요</span></section>`;
 }
 
 function viewSubject(k) {
@@ -2894,6 +2921,23 @@ function renderDone() {
      : `<button class="btn" data-complete="${uid}:${i}" ${all ? '' : 'disabled'}>${all ? '완료했어요 ✓' : '위 항목을 모두 하면 완료할 수 있어요'}</button>`}`;
 }
 
+function reportText() {
+  const kst = t => new Date(t + 9 * 3600e3).toISOString().slice(5, 16).replace('T', ' ');
+  const L = [`[공부방 기록] ${kst(Date.now())} (KST) · 기기 ${P.dev}`];
+  const qName = {};
+  for (const u of UNITS) scenesOf(u.id).forEach((x, i) => { const d = document.createElement('div'); d.innerHTML = x.html || ''; d.querySelectorAll('form.quiz').forEach(f => { const n = (f.querySelector('input') || {}).name; const lg = f.querySelector('legend'); if (n) qName[u.id + ':' + n] = { s: i, t: (lg ? lg.textContent : '').replace(/\s+/g, ' ').slice(0, 30) }; }); });
+  L.push('■ 단원 진도');
+  for (const u of UNITS) { const n = scenesOf(u.id).length; if (!n) continue; const d = []; for (let i = 0; i < n; i++) if (P.scenes[u.id + ':' + i]) d.push(i + 1); if (d.length) L.push(`- ${SUB[u.subject].name} ${u.no || ''} ${u.title}: ${d.length}/${n} (장면 ${d.join(',')})`); }
+  const days = {};
+  for (const e of P.log) { const k = kst(e.t).slice(0, 5); const o = days[k] = days[k] || { sec: 0, sc: 0, qa: 0, qo: 0 }; if (e.e === 'view') o.sec += e.sec; if (e.e === 'scene') o.sc++; if (e.e === 'quiz') { o.qa++; if (e.ok) o.qo++; } }
+  const dk = Object.keys(days).sort().slice(-7);
+  if (dk.length) { L.push('■ 날짜별 (공부 시간은 화면을 보고 있던 시간)'); dk.forEach(k => { const o = days[k]; L.push(`- ${k}: 약 ${Math.round(o.sec / 60)}분, 장면 완료 ${o.sc}, 연습문제 ${o.qo}/${o.qa} 정답`); }); }
+  const wrong = Object.keys(P.qtry).filter(k => (P.qtry[k] || 0) > 1 || P.quiz[k] === false).concat(Object.keys(P.quiz).filter(k => P.quiz[k] === false && !(k in P.qtry)));
+  if (wrong.length) { L.push('■ 틀린 적 있는 연습문제'); [...new Set(wrong)].forEach(k => { const q = qName[k] || {}; L.push(`- ${k}${q.s != null ? ' 장면' + (q.s + 1) : ''} · ${q.t || ''} · 시도 ${P.qtry[k] || '?'}회${P.quiz[k] === true ? '' : ' (첫 시도 오답)'}`); }); }
+  if (P.box.length) { L.push('■ 헷갈림 보관함'); P.box.slice(-15).forEach(b => L.push(`- ${b.star ? '★ ' : ''}${b.text.slice(0, 50)}${b.at ? ' (' + kst(b.at) + ')' : ''}`)); }
+  return L.join('\n');
+}
+
 function viewBox() {
   const day = DAYS[dayIdx], stars = P.box.filter(b => b.star).length;
   return `<div class="top"><div><h1>⭐ 헷갈림 보관함</h1><p>틀린 연습문제와 ‘헷갈려요’ 문항이 모여요. 시험 전날엔 ★ 3개만 골라요.</p></div><div class="dday"><span class="pill">★ <b>${stars}/3</b></span></div></div>
@@ -2904,6 +2948,7 @@ function viewBox() {
 
 function render() {
   const r = location.hash.slice(1) || 'today';
+  startView(r);
   let html;
   const m = r.match(/^u-([a-zA-Z0-9]+)(?:-(\d+))?$/);
   if (m) html = m[2] != null ? viewScene(m[1], +m[2]) : viewUnit(m[1]);
@@ -2935,23 +2980,23 @@ function wireScene() {
 document.addEventListener('click', e => {
   const t = e.target.closest('button,a'); if (!t) return;
   if (t.dataset.day != null) { dayIdx = +t.dataset.day; render(); return; }
-  if (t.dataset.recall) { P.recall[t.dataset.recall] = 1; save(); toast('좋아요! 이유까지 말했죠?'); render(); return; }
-  if (t.dataset.boxdone) { P.boxDone[t.dataset.boxdone] = 1; save(); toast('보관함 복습 완료'); render(); return; }
+  if (t.dataset.recall) { P.recall[t.dataset.recall] = 1; logEv('recall', { d: t.dataset.recall }); save(); toast('좋아요! 이유까지 말했죠?'); render(); return; }
+  if (t.dataset.boxdone) { P.boxDone[t.dataset.boxdone] = 1; logEv('boxdone', { d: t.dataset.boxdone }); save(); toast('보관함 복습 완료'); render(); return; }
   if (t.dataset.star != null) { const b = P.box[+t.dataset.star]; if (!b.star && P.box.filter(z => z.star).length >= 3) { toast('★은 3개까지만 골라요'); return; } b.star = !b.star; save(); render(); return; }
   if (t.dataset.del != null) { P.box.splice(+t.dataset.del, 1); save(); render(); return; }
   if (t.dataset.complete) {
-    const [uid, i] = t.dataset.complete.split(':'); P.scenes[uid + ':' + i] = 1; save();
+    const [uid, i] = t.dataset.complete.split(':'); P.scenes[uid + ':' + i] = 1; logEv('scene', { u: uid, s: +i }); save();
     const n = scenesOf(uid).length;
     if (+i + 1 >= n && unitPct(uid) === 100) toast('단원 완료! 수고했어요 🎉'); else toast('장면 완료 ✓');
     render(); return;
   }
   if (t.dataset.wb) {
-    const key = t.dataset.wb, v = t.dataset.v; P.wb[key] = P.wb[key] === v ? undefined : v;
+    const key = t.dataset.wb, v = t.dataset.v; P.wb[key] = P.wb[key] === v ? undefined : v; logEv('wb', { k: key, v: P.wb[key] || 'off' });
     if (P.wb[key] === 'star') { const w = t.closest('.wb'); const [uid, si] = key.split(':'); addBox('문제집 · ' + w.querySelector('p').textContent.trim().slice(0, 60), uid, +si); toast('보관함에 넣었어요 ⭐'); }
     save(); t.parentElement.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(P.wb[key] === b.dataset.v))); renderDone(); return;
   }
-  if (t.hasAttribute('data-copy')) {
-    const txt = $('#sum').textContent;
+  if (t.hasAttribute('data-copy') || t.hasAttribute('data-report')) {
+    const txt = t.hasAttribute('data-report') ? reportText() : $('#sum').textContent; if (t.hasAttribute('data-report')) { flushView(); startView(location.hash.slice(1) || 'today'); }
     const done = () => toast('복사했어요. 카톡에 붙여 넣어요');
     try { navigator.clipboard.writeText(txt).then(done, () => toast('길게 눌러 직접 복사해 주세요')); } catch (err) { toast('길게 눌러 직접 복사해 주세요'); }
     return;
@@ -2984,11 +3029,12 @@ document.addEventListener('submit', e => {
   const exo = (window.EXQ || {})[picked.name]; let exD = form.querySelector('details.qex');
   if (exo) { if (!exD) { exD = document.createElement('details'); exD.className = 'qex'; exD.innerHTML = `<summary></summary><div class="qex-b"><div class="qex-a"><span class="qex-l">정답 해설</span>${exo.a}</div><div class="qex-t"><span class="qex-l">🧑‍🏫 선생님 한마디</span>${exo.t}</div>${exo.src ? `<div class="qex-s">근거: ${exo.src}</div>` : ''}</div>`; fb.after(exD); }
     exD.hidden = false; exD.open = right; exD.querySelector('summary').textContent = right ? '해설 · 선생님 한마디' : '해설 보기 (정답이 나와요 · 한 번 더 풀어 본 뒤 열기)'; }
+  P.qtry[key] = (P.qtry[key] || 0) + 1; logEv('quiz', { k: key, pick: +picked.value, ok: right ? 1 : 0, n: P.qtry[key] });
   if (!P.quiz[key]) P.quiz[key] = right; save(); renderDone();
   if (!right && root) { const lg = form.querySelector('legend'); addBox('연습문제 · ' + (lg ? lg.textContent.slice(0, 60) : ''), uid, +root.dataset.scene); toast('보관함에 넣었어요. 다시 풀어 봐요'); }
 });
 document.addEventListener('change', e => {
-  if (e.target.dataset && e.target.dataset.self) { P.self[e.target.dataset.self] = e.target.checked ? 1 : 0; save(); renderDone(); return; }
+  if (e.target.dataset && e.target.dataset.self) { P.self[e.target.dataset.self] = e.target.checked ? 1 : 0; logEv('self', { k: e.target.dataset.self, v: P.self[e.target.dataset.self] }); save(); renderDone(); return; }
   const f = e.target.closest('form.quiz'); if (f) { const fb = f.querySelector('.feedback'); fb.hidden = true; const d = f.querySelector('details.qex'); if (d) d.hidden = true; } });
 document.addEventListener('reset', e => { const f = e.target.closest('form.quiz'); if (f) { f.querySelector('.feedback').hidden = true; const d = f.querySelector('details.qex'); if (d) d.hidden = true; } });
 if (window.__demo) window.__dbg = { scenesOf, unitPct };
