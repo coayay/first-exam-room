@@ -320,6 +320,41 @@ details.say{border-color:#bfe8d3;background:#f2fbf6}
 .qex-b>div{margin-top:6px}.qex-l{display:block;font-size:12px;font-weight:800;color:#5b4bb7}
 .qex-t{background:#fff;border-radius:10px;padding:6px 10px}.qex-s{font-size:12px;color:#6b7280}
 
+/* 단계 풀이(ldr) · 2026-12-09 작년 기출 보강 */
+.ldr{border:2px solid #ffd2b0;background:#fffaf5;border-radius:20px;padding:16px;margin:14px 0}
+.ldr-h{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}.ldr-h b{font-size:19px}
+.ldr-prob{font-size:17px;margin-bottom:10px}
+.ldr-steps{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.ldr-s{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;animation:ldrIn .35s ease}
+.ldr-s.done{border-color:#bfe8d3;background:#f3fbf7}
+@keyframes ldrIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ldr-q{font-size:17px;margin-bottom:8px}.ldr-n{display:inline-block;background:var(--rail);color:#fff;font-size:12px;font-weight:900;border-radius:99px;padding:2px 9px;margin-right:8px;vertical-align:2px}
+.ldr-o{display:flex;flex-wrap:wrap;gap:8px}
+.ldr-o button{flex:1 1 140px;min-height:48px;border-radius:14px;border:2px solid var(--line);background:#fff;font:inherit;font-size:16px;font-weight:800;color:var(--ink);padding:8px 12px;cursor:pointer;text-align:center}
+.ldr-o button:hover:not(:disabled){border-color:var(--sci)}
+.ldr-o button.right{background:#e1f5ea;border-color:var(--ok);color:#0f7a4f}
+.ldr-o button.wrong{background:#fdecec;border-color:#f3b4b4;color:#b42318;text-decoration:line-through;opacity:.75}
+.ldr-o button:disabled{cursor:default}
+.ldr-hint{margin:8px 0 0;background:#fff3d6;border-radius:12px;padding:8px 12px;font-size:15px;color:#7a4f00;font-weight:700}
+.ldr-ok{margin:8px 0 0;font-size:15px;color:#0f5a3c}
+.ldr-end{margin-top:12px}.ldr-sum{background:#e8f0ff;border-radius:14px;padding:12px 14px;font-size:16px;margin-bottom:10px}
+.ldr-chk{list-style:none;padding:0;margin:0 0 10px;display:grid;gap:6px}.ldr-chk label{display:flex;gap:8px;align-items:center;font-size:16px}.ldr-chk input{width:22px;height:22px}
+.ldr-fig{margin:4px 0 12px}
+.ldr-fig.doll{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.dc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px;text-align:center}
+.dc-h{font-size:13px;font-weight:900;color:var(--muted)}.dc-e{font-size:34px;line-height:1.3}.dc-e span{font-size:24px}
+.dc-r,.ofc-a i{font-size:13px;font-weight:800;color:#9aa3b5;font-style:normal;transition:all .3s}
+.dc-r.on{color:var(--term)}.ofc-a i.on{color:var(--term);font-size:15px}
+.ldr-fig.ink{background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px;text-align:center}.ldr-fig.ink svg{width:100%;max-width:420px;height:auto}
+.ink-dot{transition:transform 1.6s ease}.ink-dot.moved{transform:translateX(110px)}
+.ofc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}
+.ofc-r{display:flex;align-items:center;gap:6px}
+.ofc-q{flex:1 1 auto;min-width:0;max-width:280px;background:#eef3ff;border:2px solid #9dbbff;border-radius:12px;padding:8px 10px;font-size:14px;font-weight:800;text-align:center}
+.ofc-no{font-size:13px;font-weight:900;color:#b42318}.ofc-y{font-size:13px;font-weight:900;color:var(--ok);padding:2px 0 2px 60px}
+.ofc-a{flex:none;min-width:92px;border:2px dashed #c9cfdd;border-radius:12px;padding:6px 10px;text-align:center}.ofc-a b{display:block;font-size:18px}
+.ofc-a:has(i.on){border-style:solid;border-color:var(--term);background:#fff5f5}
+@media (max-width:560px){.ldr{padding:12px}.ldr-fig.doll{grid-template-columns:1fr}.dc{display:flex;align-items:center;gap:10px;text-align:left}.dc-e{font-size:26px}.ofc-y{padding-left:30px}}
+
 </style>
 <style>:root{color-scheme:light}</style>
 </head>
@@ -1931,6 +1966,184 @@ ${W(OD, 3, 9, '태양 활동이 활발할 때 나타나는 현상 개수', '홍�
 <div class="trap"><b>VI 기체의 성질</b><br>① 같은 힘이면 넓이가 <b>좁을수록</b> 압력이 커요.<br>② 압력·온도가 바뀌어도 입자 <b>수·크기는 그대로</b>.<br>③ 원인이 압력이면 <b>보일</b>, 온도면 <b>샤를</b>.</div>
 <div class="trap"><b>VII-1 태양계</b><br>① 대적점 = 목성, 대흑점 = 해왕성.<br>② 흑점은 주위보다 <b>온도가 낮아</b> 어두워요.<br>③ 태양 활동은 지진·화산과 <b>관계없어요</b>.</div>` }
   ];
+})();
+
+</script>
+<script>
+// 과학 보강 (2026-12-09 보호자 승인) · 작년 학교 기말 기출 대조에서 '못 풂·일부' 나온 3곳
+// 아이가 스스로 단계를 밟아 푸는 '단계 풀이' 틀: 한 단계씩 열림 → 틀리면 힌트 1 → 또 틀리면 힌트 2 (정답은 말하지 않음)
+// 근거(실제 연 쪽):
+//  · 천체 분류: [서술형 공략] 7-1 태양계의 구성(01) PDF 3쪽 11번·해설 7쪽, [최다빈출 공략] 7-1(01) PDF 1쪽 1번·해설 8쪽,
+//    [Final모의고사] 7단원 해설 PDF 9쪽(명왕성 = 왜소 행성으로 재분류, 혜성 꼬리). 교과서 해당 쪽은 [확인 필요]
+//  · 오줌싸개·잉크 방울: [서술형 공략] 6-1(01) PDF 5쪽 20번·6쪽 22번·해설 9·11쪽, [최다빈출 공략] 6-1(01) PDF 4쪽 13·15번·해설 8쪽
+//  · 마찰력 생활 예: [최다빈출 공략] 5-1 여러 가지 힘(02) PDF 4쪽 16번·해설 7쪽
+// 기출 원문은 학교 저작권 → 그대로 옮기지 않고 같은 유형으로 새로 만든 문제만 씀
+(function () {
+  const { Q, W, KEY, TRAP, AFTER } = window.SCI;
+
+  // ── 단계 풀이 틀 ──
+  const LADDER = o => `<section class="ldr" data-ldr="${o.id}">
+<div class="ldr-h"><span class="badge made">만든 문제 · 작년 학교 시험 유형</span><b>${o.title}</b></div>
+<div class="ldr-prob">${o.stem}</div>${o.fig || ''}
+<ol class="ldr-steps">${o.steps.map((s, i) => `<li class="ldr-s" data-s="${i}"${i ? ' hidden' : ''}><div class="ldr-q"><span class="ldr-n">${i + 1}단계</span>${s.q}</div><div class="ldr-o">${s.opts.map((t, j) => `<button type="button" data-j="${j}">${t}</button>`).join('')}</div><p class="ldr-hint" hidden></p><p class="ldr-ok" hidden>✅ ${s.ok}</p></li>`).join('')}</ol>
+<div class="ldr-end" hidden>${o.end}<button type="button" class="action soft ldr-re">처음부터 다시 풀기</button></div>
+</section>`;
+  function ladder(root, o) {
+    const box = root.querySelector(`[data-ldr="${o.id}"]`); if (!box) return;
+    const lis = [...box.querySelectorAll('.ldr-s')], end = box.querySelector('.ldr-end');
+    const fill = f => Object.entries(f || {}).forEach(([k, v]) => box.querySelectorAll(`[data-fill="${k}"]`).forEach(e => { if (v[0] === '@') e.classList.add(v.slice(1)); else { e.innerHTML = v; e.classList.add('on'); } }));
+    const reset = () => { lis.forEach((li, i) => { li.hidden = i > 0; li.classList.remove('done'); li.dataset.t = 0; li.querySelectorAll('button').forEach(b => { b.disabled = false; b.className = ''; }); li.querySelector('.ldr-hint').hidden = true; li.querySelector('.ldr-ok').hidden = true; });
+      end.hidden = true; box.querySelectorAll('[data-fill]').forEach(e => { e.classList.remove('on', 'moved'); if (e.dataset.blank != null) e.innerHTML = e.dataset.blank; }); };
+    box.querySelectorAll('[data-fill]').forEach(e => { e.dataset.blank = e.innerHTML; });
+    lis.forEach((li, i) => { const s = o.steps[i]; li.dataset.t = 0;
+      li.querySelectorAll('.ldr-o button').forEach(b => b.addEventListener('click', () => {
+        const j = +b.dataset.j, hint = li.querySelector('.ldr-hint');
+        if (j === s.a) {
+          b.classList.add('right'); li.querySelectorAll('.ldr-o button').forEach(x => x.disabled = true); hint.hidden = true; li.querySelector('.ldr-ok').hidden = false; li.classList.add('done'); fill(s.fill);
+          if (typeof logEv === 'function') logEv('ldr', { k: o.id + ':' + i, n: +li.dataset.t + 1 });
+          const nx = lis[i + 1]; if (nx) { nx.hidden = false; setTimeout(() => nx.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 120); } else { end.hidden = false; setTimeout(() => end.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 120); }
+        } else {
+          const t = li.dataset.t = +li.dataset.t + 1; b.classList.add('wrong'); b.disabled = true;
+          const hs = s.hints || []; hint.innerHTML = `💡 힌트 ${Math.min(t, hs.length)} · ${hs[Math.min(t, hs.length) - 1] || '문제를 한 번 더 천천히 읽어 봐요.'}`; hint.hidden = false;
+        }
+      })); });
+    end.querySelector('.ldr-re').addEventListener('click', () => { reset(); lis[0].scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
+  }
+  const PRE = (lab, h2, lead) => `<div class="label">${lab}</div><h2>${h2}</h2><p class="lead">${lead}</p>`;
+
+  // ═════════ c5 · 생활 속 마찰력 ═════════
+  const FR = [['🥾', '등산화 바닥을 울퉁불퉁하게 만들어요', 0, ['등산화가 미끄러지면 위험할까요, 안전할까요?', '울퉁불퉁 = 접촉면이 거칠어요.']],
+    ['🛝', '미끄럼틀에 물을 뿌려요', 1, ['물이 뿌려지면 접촉면이 어떻게 되나요?', '더 잘 미끄러지게 하려는 거예요.']],
+    ['🪜', '계단 끝에 미끄럼 방지 패드를 붙여요', 0, ['이름에 답이 있어요. "미끄럼 ○○"', '미끄러지면 위험한 곳이에요.']],
+    ['🚲', '자전거 체인에 기름칠을 해요', 1, ['기름을 바르면 손이 미끄럽죠?', '체인이 부드럽게 잘 돌아가야 해요.']],
+    ['🚗', '눈길에서 자동차 바퀴에 체인을 감아요', 0, ['눈길에서 바퀴가 헛돌면 안 돼요.', '체인이 눈을 꽉 잡아 줘요 = 거칠게.']],
+    ['🏂', '스노보드 바닥에 왁스를 발라요', 1, ['스노보드는 눈 위를 잘 미끄러져야 해요.', '왁스는 바닥을 매끄럽게 해요.']],
+    ['🥌', '컬링에서 얼음판을 솔로 문질러요', 1, ['솔질을 하면 스톤이 더 멀리 가요. 왜일까요?', '스톤이 더 잘 미끄러지게 = 마찰력 ↓']],
+    ['🧦', '아기 양말 바닥에 미끄럼 방지 고무를 붙여요', 0, ['아기가 넘어지지 않게 하려는 거예요.', '고무가 바닥을 꽉 잡아요.']]];
+  const FR_STEPS = [{ q: '먼저 원리! 마찰력을 <b>크게</b> 하려면 접촉면을 어떻게 할까요?', opts: ['거칠게', '매끄럽게', '넓게'], a: 0,
+    hints: ['사포 위에서 나무 도막을 당길 때가 더 힘들었죠?', '넓이는 마찰력과 상관없었어요(마찰력 실험). 남은 건 거칠기!'], ok: '맞아요. <b>거칠게·무겁게</b> = 마찰력 ↑, <b>매끄럽게(물·기름·왁스)</b> = 마찰력 ↓' }]
+    .concat(FR.map(([e, t, a, h]) => ({ q: `${e} <b>${t}</b>`, opts: ['마찰력을 크게', '마찰력을 작게'], a, hints: h, ok: a ? '잘 미끄러지게 하려고 <b>작게</b> 했어요.' : '미끄러지지 않게 하려고 <b>크게</b> 했어요.' })));
+
+  window.SCENES.c5.push(
+    { id: 'f-fric-life', title: '생활 속 마찰력 · 크게? 작게?', short: '마찰력 생활',
+      html: PRE('작년 시험 유형', '생활 속 마찰력 · 크게 할까, 작게 할까?', '작년 우리 학교 시험에 "마찰력을 크게 하여 이용한 예"가 나왔어요. 한 장씩 골라 보세요. 틀리면 힌트가 나와요.') +
+        LADDER({ id: 'fr', title: '이 장면은 마찰력을 크게 했을까, 작게 했을까?', stem: '기준은 하나예요. <b>미끄러지면 위험한 곳</b>인지, <b>잘 미끄러져야 하는 곳</b>인지 생각해요.', steps: FR_STEPS,
+          end: `<div class="ldr-sum">🎉 다 풀었어요! 한 줄 규칙: <b class="term">미끄러지면 위험</b> → 크게(거칠게) · <b class="term">잘 미끄러져야</b> → 작게(물·기름·왁스·솔질)</div>` }) +
+        AFTER(`${KEY('마찰력 이용', '<b>크게</b>: 등산화 밑창, 미끄럼 방지 패드·고무, 눈길 바퀴 체인 · <b>작게</b>: 기름칠, 왁스, 물 뿌린 미끄럼틀, 스키·스케이트, 컬링 솔질')}
+${TRAP('컬링 솔질, 스노보드 왁스는 <b>작게</b> 하는 예예요. "운동 경기 = 크게"라고 외우면 틀려요.')}
+${Q('c5q10', '마찰력을 크게 하여 이용한 예는?', 3, [
+  ['스케이트 날로 얼음 위를 달린다.', '얼음 위에서 잘 미끄러지게 하는 예라 마찰력을 작게 해요.'], ['워터 슬라이드에 물을 뿌린다.', '물은 접촉면을 매끄럽게 해서 마찰력을 작게 해요.'],
+  ['등산화 바닥을 울퉁불퉁하게 만든다.', '맞아요. 접촉면을 거칠게 해서 미끄러지지 않게 해요.'], ['문의 경첩에 기름칠을 한다.', '기름은 마찰력을 작게 해서 문이 부드럽게 열려요.']])}
+${W('최다빈출 공략 5-1 여러 가지 힘(02)', 4, 16, '&lt;보기&gt;에서 마찰력이 큰 것이 유용하게 쓰이는 경우만 고르기', '거친 밑창, 바퀴 체인, 미끄럼 방지 테이프 = 크게. 물 뿌린 미끄럼틀, 스키, 스케이트, 컬링 솔질 = 작게(해설 PDF 7쪽).')}`),
+      init(root) { ladder(root, { id: 'fr', steps: FR_STEPS }); } }
+  );
+
+  // ═════════ c6 · 샤를 법칙 장치 풀이 ═════════
+  const DOLL_FIG = `<div class="ldr-fig doll">
+<div class="dc"><div class="dc-h">(가) 뜨거운 물에 담가요</div><div class="dc-e">🧸<span>♨️</span></div><div class="dc-r" data-fill="d1">?</div></div>
+<div class="dc"><div class="dc-h">(나) 찬물로 옮겨요</div><div class="dc-e">🧸<span>🧊</span></div><div class="dc-r" data-fill="d2">?</div></div>
+<div class="dc"><div class="dc-h">(다) 머리에 뜨거운 물</div><div class="dc-e">🫗🧸</div><div class="dc-r" data-fill="d3">?</div></div></div>`;
+  const DOLL = [
+    { q: '(가) 뜨거운 물에 넣으면 인형 속 <b>공기의 부피</b>는?', opts: ['커진다', '작아진다', '그대로다'], a: 0,
+      hints: ['온도가 올라갔어요. 온도와 부피는 어떤 관계였죠?', '찌그러진 탁구공을 뜨거운 물에 넣으면 펴졌죠? 같은 원리예요.'],
+      ok: '온도 ↑ → 부피 ↑. 커진 공기가 작은 구멍으로 <b>빠져나와요</b>(기포 뽀글뽀글).', fill: { d1: '공기 부피 ↑<br>기포가 나와요' } },
+    { q: '(가)에서 기포가 빠져나간 뒤, 인형 속 <b>공기 입자의 수</b>는?', opts: ['늘었다', '줄었다', '그대로다'], a: 1,
+      hints: ['기포 = 인형 밖으로 나간 공기예요.', '나간 입자는 다시 안 들어와요. 안에 남은 입자는?'],
+      ok: '공기가 나갔으니 입자 수가 <b>줄어요</b>. 작년 시험 정답이 바로 이거였어요!', fill: { d1: '공기 부피 ↑ → 빠져나감<br><b>입자 수 ↓</b>' } },
+    { q: '(나) 찬물로 옮기면 무슨 일이 생길까요?', opts: ['공기 부피가 줄고, 그 자리로 물이 들어온다', '공기 부피가 커져 물이 나온다', '아무 일도 없다'], a: 0,
+      hints: ['이번엔 온도가 내려갔어요. 부피는?', '공기가 줄어든 빈자리를, 인형 주변에 있는 무엇이 채울까요?'],
+      ok: '온도 ↓ → 부피 ↓ → 찬물이 인형 속으로 <b>들어와요</b>.', fill: { d2: '공기 부피 ↓<br>물이 들어와요' } },
+    { q: '(나)에서 인형 속 <b>공기 입자 사이의 거리</b>는?', opts: ['멀어진다', '가까워진다', '그대로다'], a: 1,
+      hints: ['부피가 줄었어요. 같은 입자들이 더 좁은 곳에 있으면?', '입자 크기는 그대로! 바뀌는 건 입자 사이 거리예요.'],
+      ok: '부피 ↓ = 입자 사이 거리 <b>가까워져요</b>. "멀어진다"가 작년 시험 함정이었어요.', fill: { d2: '공기 부피 ↓ · 거리 <b>가까워짐</b><br>물이 들어와요' } },
+    { q: '(다) 물줄기가 <b>더 세게</b> 나오게 하려면 머리에 붓는 물을?', opts: ['더 뜨겁게', '더 차갑게'], a: 0,
+      hints: ['물을 밀어내는 건 인형 속 공기가 커지는 힘이에요.', '공기 부피를 더 크게 키우려면 온도를?'],
+      ok: '뜨거운 물 → 인형 속 공기 부피 ↑ → 안의 물을 <b>밀어내요</b>. 차가운 물을 부으면 오히려 공기가 줄어요.', fill: { d3: '공기 부피 ↑<br><b>물을 밀어내요</b>' } }];
+
+  const INK_FIG = `<div class="ldr-fig ink"><svg viewBox="0 0 320 134" role="img" aria-label="플라스크에 연결된 유리관 속 잉크 방울">
+<circle cx="60" cy="78" r="36" fill="#e8f0ff" stroke="#2f7cff" stroke-width="3"/><rect x="50" y="22" width="20" height="26" fill="#e8f0ff" stroke="#2f7cff" stroke-width="3"/>
+<path d="M60 22 V12 H310" fill="none" stroke="#8a93a8" stroke-width="8" stroke-linecap="round"/><path d="M60 22 V12 H310" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+<g class="ink-dot" data-fill="ink"><rect x="150" y="8" width="22" height="8" rx="3" fill="#2f3bd9"/></g>
+<text x="88" y="38" font-size="13" font-weight="800" fill="#5b6480">a ← 플라스크 쪽</text><text x="312" y="38" font-size="13" font-weight="800" fill="#5b6480" text-anchor="end">바깥쪽 → b</text>
+<text x="60" y="128" font-size="12" font-weight="800" fill="#5b6480" text-anchor="middle">🤲 손으로 감싸요</text></svg><div class="dc-r" data-fill="ink2">손으로 감싸면 잉크 방울은?</div></div>`;
+  const INK = [
+    { q: '손으로 플라스크를 감싸면 플라스크 속 <b>기체의 온도</b>는?', opts: ['높아진다', '낮아진다', '그대로다'], a: 0,
+      hints: ['손은 따뜻해요. 체온이 어디로 갈까요?', '손의 온기가 플라스크 속 공기에 전해져요.'], ok: '손의 온기로 <b>기체의 온도 ↑</b>' },
+    { q: '그러면 <b>기체 입자의 운동</b>은?', opts: ['활발해진다', '둔해진다', '멈춘다'], a: 0,
+      hints: ['온도·부피 실험에서 물을 데우면 입자가 어떻게 움직였죠?', '온도가 높을수록 입자는 더 빠르게 움직여요.'], ok: '온도 ↑ → <b>입자의 운동이 활발</b>해져요' },
+    { q: '그러면 <b>기체의 부피</b>는?', opts: ['커진다', '작아진다', '그대로다'], a: 0,
+      hints: ['활발해진 입자들이 벽을 더 세게, 더 자주 밀어요.', '압력이 그대로일 때 온도 ↑ → 부피는? (샤를 법칙)'], ok: '<b>기체의 부피 ↑</b>' },
+    { q: '잉크 방울은 어느 쪽으로 움직일까요?', opts: ['a (플라스크 쪽)', 'b (바깥쪽)'], a: 1,
+      hints: ['커진 공기는 어디로 갈 곳이 있죠? 유리관밖에 없어요.', '커진 공기가 유리관 속 잉크 방울을 밀어내요.'], ok: '커진 공기가 잉크 방울을 <b>b(바깥쪽)</b>로 밀어내요', fill: { ink: '@moved', ink2: '잉크 방울 → <b>b(바깥쪽)</b>' } },
+    { q: '이제 서술형! 세 단어(<b>기체의 온도, 입자의 운동, 기체의 부피</b>)를 <b>순서가 맞게</b> 쓴 문장은?', opts: [
+      '기체의 부피가 커져서 기체의 온도가 높아지고 입자의 운동이 활발해진다.',
+      '손의 온기로 기체의 온도가 높아지면 입자의 운동이 활발해지고, 기체의 부피가 커져 잉크 방울이 b쪽으로 밀려난다.',
+      '기체 입자의 크기가 커져서 기체의 부피가 커지고 잉크 방울이 움직인다.'], a: 1,
+      hints: ['맨 처음 바뀌는 건 무엇이었죠? 1단계를 다시 봐요.', '입자 하나하나의 크기는 변하지 않아요. 순서는 온도 → 운동 → 부피!'], ok: '<b>온도 → 입자 운동 → 부피 → 잉크 이동</b>. 이 순서가 서술형 정답의 뼈대예요.' }];
+
+  window.SCENES.c6.push(
+    { id: 'g-device', title: '샤를 법칙 장치 · 인형과 잉크 방울', short: '장치 풀이',
+      html: PRE('작년 시험 유형', '샤를 법칙 장치 · 한 단계씩 풀어요', '작년 시험에 <b>오줌싸개 인형</b>(선택형)과 <b>플라스크 잉크 방울</b>(논술형 5점)이 나왔어요. 답을 외우지 말고 <b>온도 → 입자 운동 → 부피</b> 순서로 따라가요.') +
+        LADDER({ id: 'doll', title: '① 오줌싸개 인형에서 물이 나오는 까닭', stem: '오줌싸개 인형은 속이 비어 있고 <b>작은 구멍</b>이 하나 있어요. 아래 순서대로 하면 마지막에 물줄기가 나와요.', fig: DOLL_FIG, steps: DOLL,
+          end: '<div class="ldr-sum">🎉 정리: (가) 공기 부피 ↑ → 빠져나감(입자 수 ↓) · (나) 부피 ↓ → 물이 들어옴(거리 가까워짐) · (다) 부피 ↑ → 물을 밀어냄</div>' }) +
+        LADDER({ id: 'ink', title: '② 플라스크 잉크 방울 (논술형 대비)', stem: '둥근 바닥 플라스크에 잉크 방울이 든 유리관을 꽂았어요. 플라스크를 <b>따뜻한 손으로 감싸 쥐면</b>?', fig: INK_FIG, steps: INK,
+          end: `<div class="ldr-sum">🎉 이제 화면을 가리고 <b>공책에 직접</b> 써 보세요. 다 쓰면 아래를 스스로 확인해요.</div>
+<ul class="ldr-chk"><li><label><input type="checkbox"> '기체의 온도'가 들어갔다</label></li><li><label><input type="checkbox"> '입자의 운동'이 들어갔다</label></li><li><label><input type="checkbox"> '기체의 부피'가 들어갔다</label></li><li><label><input type="checkbox"> 온도 → 운동 → 부피 순서로 썼다</label></li><li><label><input type="checkbox"> 잉크 방울 방향(b, 바깥쪽)을 썼다</label></li></ul>` }) +
+        AFTER(`${KEY('샤를 법칙 장치 푸는 순서', '① <b>온도</b> ↑↓ → ② <b>입자 운동</b> 활발/둔해짐 → ③ <b>부피</b> ↑↓ → ④ 공기·물·잉크가 밀려나거나 들어옴')}
+${TRAP('입자의 <b>크기</b>는 절대 안 변해요. 변하는 건 입자 사이 <b>거리</b>. 그리고 공기가 구멍으로 빠져나가면 입자 <b>수</b>가 줄어요.')}
+${Q('c6q7', '플라스크를 두 손으로 감쌌더니 잉크 방울이 바깥쪽으로 움직였어요. 플라스크 속 기체에서 <u>변하지 않는</u> 것은?', 1, [
+  ['기체 입자의 크기', '맞아요. 입자 크기는 그대로이고, 입자 사이 거리가 멀어져요.'], ['기체 입자의 운동 빠르기', '온도가 올라 입자가 더 빠르게 움직여요.'],
+  ['기체의 부피', '부피가 커져서 잉크 방울이 밀려났어요.'], ['기체 입자 사이의 거리', '부피가 커지면 입자 사이 거리가 멀어져요.']])}
+${W('최다빈출 공략 6-1(01)', 4, 13, '오줌싸개 인형에서 물이 나오는 과정 (가)~(다) 설명 중 옳지 않은 것', '(다)에 <b>차가운</b> 물을 부으면 물이 나온다는 보기가 함정이에요. 뜨거운 물이어야 공기 부피가 커져 물을 밀어내요(해설 PDF 8쪽).')}
+${W('서술형 공략 6-1(01)', 6, 22, '플라스크 잉크 방울의 이동 방향과 원리를 제시어(기체의 온도, 입자의 운동, 기체의 부피)로 서술', '모범 답안 순서: 손의 온기 → 온도 ↑ → 입자 운동 활발 → 부피 ↑ → 잉크 방울 이동(해설 PDF 11쪽).')}`),
+      init(root) { ladder(root, { id: 'doll', steps: DOLL }); ladder(root, { id: 'ink', steps: INK }); } }
+  );
+
+  // ═════════ c7 · 태양계를 이루는 천체 분류 ═════════
+  const OFC = `<div class="ldr-fig ofc">
+<div class="ofc-r"><div class="ofc-q">① 태양을 중심으로<br>공전하나?</div><span class="ofc-no">아니요 →</span><div class="ofc-a"><b>A</b><i data-fill="A">?</i></div></div>
+<div class="ofc-y">예 ↓</div>
+<div class="ofc-r"><div class="ofc-q">② 모양이 둥근가?</div><span class="ofc-no">아니요 →</span><div class="ofc-a"><b>B</b><i data-fill="B">?</i></div></div>
+<div class="ofc-y">예 ↓</div>
+<div class="ofc-r"><div class="ofc-q">③ 궤도 주변 다른 천체들에게<br>지배적인 역할을 하나?</div><span class="ofc-no">아니요 →</span><div class="ofc-a"><b>C</b><i data-fill="C">?</i></div></div>
+<div class="ofc-y">예 ↓</div>
+<div class="ofc-r"><div class="ofc-a"><b>D</b><i data-fill="D">?</i></div></div></div>`;
+  const BODY = [
+    { q: '①번 질문에서 <b>"아니요"</b>로 빠지는 천체(A)는? (태양이 아닌 다른 천체 둘레를 돌아요)', opts: ['행성', '위성', '소행성', '왜소 행성'], a: 1,
+      hints: ['달은 무엇의 둘레를 돌죠? 태양일까요, 지구일까요?', '달처럼 <b>행성</b> 둘레를 도는 천체의 이름이에요.'], ok: '<b>위성</b>은 행성을 중심으로 공전해요. 나머지(행성·왜소 행성·소행성)는 모두 태양을 돌아요.', fill: { A: '위성' } },
+    { q: '②번 질문에서 <b>"아니요"</b>(둥글지 않음)로 빠지는 천체(B)는?', opts: ['행성', '왜소 행성', '소행성'], a: 2,
+      hints: ['화성과 목성 사이에 많이 모여 있는 작은 천체를 떠올려요.', '감자처럼 울퉁불퉁, <b>불규칙한</b> 모양이에요. 이름에 "행성"이 붙지만 작아요.'], ok: '<b>소행성</b>은 모양이 불규칙해요. 대부분 화성과 목성 사이 <b>소행성대</b>에 있어요.', fill: { B: '소행성' } },
+    { q: '③번 질문까지 왔어요. <b>"예"</b>(지배적인 역할을 함)로 가는 천체(D)는?', opts: ['행성', '왜소 행성'], a: 0,
+      hints: ['둘 다 둥글고 태양을 돌아요. 누가 더 크고 중력이 셀까요?', '"왜소" = 작다는 뜻. 작아서 중력이 약하면 주변 천체를 지배하지 못해요.'], ok: '<b>행성</b>은 중력이 커서 궤도 주변을 지배해요. 그래서 남은 C는 <b>왜소 행성</b>!', fill: { D: '행성', C: '왜소 행성' } },
+    { q: '<b>명왕성</b>은 A~D 중 어디에 들어갈까요?', opts: ['A 위성', 'B 소행성', 'C 왜소 행성', 'D 행성'], a: 2,
+      hints: ['명왕성은 태양을 돌고, 모양은 둥글어요. 그럼 ①·②는 모두 "예".', '예전엔 행성이었지만 작아서 궤도 주변을 지배하지 못해 다시 분류됐어요.'], ok: '명왕성은 <b>왜소 행성(C)</b>이에요. 둥글고 태양을 돌지만 궤도 주변을 지배하지 못해요.', fill: { C: '왜소 행성<br><small>예: 명왕성</small>' } },
+    { q: '태양에 가까워지면 <b>꼬리</b>가 생기는 <b>혜성</b>. A(위성)에 들어갈까요?', opts: ['예, A에 들어간다', '아니요, A가 아니다'], a: 1,
+      hints: ['A는 ①번 "태양을 중심으로 공전하나?"에서 아니요인 곳이에요.', '혜성은 태양 둘레를 길쭉한 타원 궤도로 돌아요. 그럼 ①번 답은?'], ok: '혜성은 <b>태양</b>을 돌아서 위성(A)이 아니에요. 꼬리는 태양 <b>반대쪽</b>으로 생겨요. 작년 시험 정답(옳지 않은 것)이 바로 이 보기였어요!' }];
+
+  window.SCENES.c7.push(
+    { id: 'p-body', title: '태양계 천체 · 순서도로 나눠요', short: '천체 분류',
+      html: PRE('작년 시험 유형', '태양계를 이루는 천체 · 순서도로 나눠요', '태양계에는 행성 말고도 <b>위성, 소행성, 왜소 행성, 혜성</b>이 있어요. 작년 시험에 순서도로 나오는 5점 문제가 있었어요. 질문을 하나씩 따라가 보세요.') +
+        LADDER({ id: 'body', title: '순서도의 A~D에 들어갈 천체는?', stem: '질문 ①→②→③을 차례로 지나며 "아니요"가 나오면 옆 칸으로 빠져요. 맞힐 때마다 칸이 채워져요.', fig: OFC, steps: BODY,
+          end: '<div class="ldr-sum">🎉 순서도 완성! <b>A 위성</b>(행성을 돎) · <b>B 소행성</b>(불규칙) · <b>C 왜소 행성</b>(명왕성) · <b>D 행성</b> · 혜성은 태양을 도는 꼬리 천체</div>' }) +
+        AFTER(`${KEY('태양계를 이루는 천체', '<b>행성</b>: 태양을 돌고 둥글고 궤도 주변을 지배 · <b>왜소 행성</b>: 둥글지만 지배 못 함(명왕성) · <b>소행성</b>: 불규칙한 모양, 화성과 목성 사이 · <b>위성</b>: 행성을 돎(달) · <b>혜성</b>: 태양을 돌고, 가까워지면 태양 반대쪽으로 꼬리')}
+${TRAP('<b>꼬리가 있다 ≠ 위성</b>. 혜성은 태양을 돌아요. 그리고 명왕성은 행성이 아니라 <b>왜소 행성</b>이에요.')}
+${Q('c7q7', '순서도(① 태양을 도나? → ② 둥근가? → ③ 궤도 주변을 지배하나?)로 천체를 나눌 때 옳은 것은?', 3, [
+  ['달은 ①에서 "예"로 간다.', '달은 지구(행성) 둘레를 도니까 ①에서 "아니요"예요.'], ['혜성은 위성과 같은 칸에 들어간다.', '혜성은 태양을 돌아서 ①에서 "예"예요. 위성 칸이 아니에요.'],
+  ['소행성은 ②에서 "아니요"로 간다.', '맞아요. 소행성은 모양이 불규칙해서 ②에서 빠져요.'], ['명왕성은 행성과 같은 칸에 들어간다.', '명왕성은 ③에서 "아니요", 왜소 행성이에요.']])}
+${W('서술형 공략 7-1 태양계의 구성(01)', 3, 11, '행성·왜소 행성·소행성·위성을 기준에 따라 나누는 순서도의 (가)·(나) 질문과 A·B 천체 쓰기', '위성만 행성을 돌고, 소행성만 모양이 불규칙해요. 행성과 왜소 행성은 "궤도 주변을 지배하나"로 갈려요(해설 PDF 7쪽).')}
+${W('최다빈출 공략 7-1 태양계의 구성(01)', 1, 1, '가상의 별 주변 천체 A~E를 태양계 기준으로 분류하기(옳지 않은 것)', '행성 둘레를 도는 작은 천체는 왜소 행성이 아니라 <b>위성</b>이에요. 크기가 작다고 왜소 행성이 아니에요(해설 PDF 8쪽).')}`),
+      init(root) { ladder(root, { id: 'body', steps: BODY }); } }
+  );
+
+  // ── 해설 (채점 뒤 펼침) ──
+  window.EXQ = Object.assign(window.EXQ || {}, {
+    c5q10: { a: '접촉면을 <b>거칠게</b> 하면 마찰력이 커져요. 등산화의 울퉁불퉁한 밑창이 그 예예요. 스케이트, 물 뿌린 워터 슬라이드, 기름칠은 모두 마찰력을 <b>작게</b> 하는 예예요.',
+      t: '보기를 읽을 때 "미끄러지면 위험한가?"만 물어보세요. 위험하면 크게, 잘 미끄러져야 하면 작게. 작년 시험에서는 계단 미끄럼 방지 패드가 정답이었어요.', src: '문제집 최다빈출 5-1(02) 16번 해설(PDF 7쪽)' },
+    c6q7: { a: '온도가 오르면 입자의 <b>운동이 활발</b>해지고 <b>부피가 커지고</b> 입자 사이 <b>거리가 멀어져요</b>. 하지만 입자 하나하나의 <b>크기</b>는 변하지 않아요.',
+      t: '"부피가 커졌다 → 입자도 커졌다"로 생각하는 게 제일 흔한 실수예요. 풍선 속 사람 수(입자 수)와 사람 몸집(크기)은 그대로고, 사람들 사이 간격만 넓어진다고 떠올려 보세요.', src: '문제집 서술형 6-1(01) 22번·최다빈출 6-1(01) 15번 해설' },
+    c7q7: { a: '<b>소행성</b>은 모양이 불규칙해서 ②번에서 "아니요"로 빠져요. 달(위성)은 행성을 돌아 ①에서 "아니요", 혜성은 태양을 돌아 위성 칸이 아니고, 명왕성은 ③에서 "아니요"인 왜소 행성이에요.',
+      t: '순서도 문제는 보기마다 그 천체를 순서도 맨 위에서부터 직접 굴려 보면 돼요. 머릿속으로 ①→②→③ 질문에 하나씩 답하면 헷갈릴 일이 없어요.', src: '문제집 서술형 7-1(01) 11번·Final모의고사 7단원 해설(PDF 9쪽)' }
+  });
 })();
 
 </script>
